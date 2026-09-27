@@ -2,8 +2,6 @@
 
 **MiPhantDBLite** é uma biblioteca **leve, minimalista e fluente escrita em PHP** para trabalhar com **SQLite3**, focada em **simplicidade**, **baixo consumo de recursos** e **controle total do SQL gerado**.
 
-Ela é a versão **Lite** do MiPhantDB, pensada para cenários onde **SQLite** é a melhor escolha: aplicações desktop, CLIs, sistemas embarcados, ferramentas locais, cache persistente e pequenos bancos de dados.
-
 Sem ORM pesado, sem abstrações mágicas, apenas **SQL claro, previsível e encadeável**.
 
 ---
@@ -17,7 +15,6 @@ Sem ORM pesado, sem abstrações mágicas, apenas **SQL claro, previsível e enc
 * Construção dinâmica de `WHERE`, `ORDER BY` e `LIMIT`
 * Suporte a `LIKE`, `IN`, `AND`, `OR`
 * Criação de tabelas via código
-* Modo **sandbox** para debug
 * Zero dependências externas
 * Compatível com **PHP 8.4 ou superior**
 
@@ -28,7 +25,7 @@ Sem ORM pesado, sem abstrações mágicas, apenas **SQL claro, previsível e enc
 ### Via Composer (recomendado)
 
 ```bash
-composer require mugomes/miphantdblite
+composer require profmugomes/miphantdblite
 ```
 
 ### Manual
@@ -203,27 +200,42 @@ $db->close();
 
 ## 👤 Autor
 
-**Murilo Gomes Julio**
+**Murilo Gomes**
 
-🔗 [https://www.bluice.com.br](https://www.bluice.com.br)
+🔗 [https://www.profmugomes.com.br](https://www.profmugomes.com.br)
 
-📺 [https://youtube.com/@mugomesoficial](https://youtube.com/@mugomesoficial)
+📺 [https://youtube.com/@profmugomes](https://youtube.com/@profmugomes)
 
 ---
 
 ## 🤝 Support
 
-* GitHub Sponsors: [https://github.com/sponsors/mugomes](https://github.com/sponsors/mugomes)
-* Apoie o projeto: [https://www.bluice.com.br/apoie.html](https://www.bluice.com.br/apoie.html)
+* GitHub Sponsors: [https://github.com/sponsors/profmugomes](https://github.com/sponsors/profmugomes)
 
 ---
 
-## 📜 License
+## License
 
-The MiPhantDBLite is provided under:
+Copyright (c) 2025-2026 Murilo Gomes <profmugomes.com.br>. All Rights Reserved.
 
-[SPDX-License-Identifier: LGPL-2.1-only](https://github.com/mugomes/miphantdblite/blob/main/LICENSE)
+This project is licensed under the PolyForm Perimeter License 1.0.1.
 
-Beign under the terms of the GNU Lesser General Public License version 2.1 only.
+### Summary
 
-All contributions to the MiPhantDBLite are subject to this license.
+This software is available for commercial and noncommercial use, subject to the terms of the PolyForm Perimeter License 1.0.1.
+
+You may:
+
+* ✔ Use the software for commercial and noncommercial purposes.
+* ✔ Inspect and study the source code.
+* ✔ Modify the software.
+* ✔ Create derivative works based on the software.
+* ✔ Redistribute the software and permitted modifications.
+
+You may not:
+
+* ✖ Provide a product that competes with the software.
+
+See the full license terms at LICENSE.md.
+
+This summary is provided for convenience only and does not replace or modify the full license terms.

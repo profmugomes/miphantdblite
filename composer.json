@@ -1,19 +1,20 @@
 {
-    "name": "mugomes/miphantdblite",
-    "version": "4.0.0",
+    "name": "profmugomes/miphantdblite",
+    "version": "5.0.0",
     "description": "Crie tabelas e consulte, adicione, altere e exclua registros do SQLite3.",
     "type": "library",
     "authors": [
         {
-            "name": "Murilo Gomes Julio",
-            "email": "mugomesoficial@gmail.com",
-            "homepage": "https://mugomes.github.io"
+            "name": "Murilo Gomes",
+            "email": "profmugomes@gmail.com",
+            "homepage": "https://www.profmugomes.com.br"
         }
     ],
-    "homepage": "https://github.com/mugomes/miphantdblite",
-    "license": "LGPL-2.1-only",
+    "homepage": "https://github.com/profmugomes/miphantdblite",
+    "license": "proprietary",
     "_comment": [
-        "Copyright (C) 2025-2026 Murilo Gomes Julio"
+        "PolyForm Perimeter License 1.0.1",
+        "Copyright (C) 2025-2026 Murilo Gomes <profmugomes.com.br>. All Rights Reserved."
     ],
     "autoload": {
         "psr-4": {
