@@ -1,14 +1,16 @@
 <?php
-// Copyright (C) 2025-2026 Murilo Gomes Julio
-// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (c) 2024-2026 Murilo Gomes <profmugomes.com.br>. All Rights Reserved. (https://profmugomes.com.br)
 
-// Site: https://www.bluice.com.br
+// Licensed under the PolyForm Perimeter License 1.0.1.
+// See LICENSE.md for details.
+
+declare(strict_types=1);
 
 namespace MiPhantDBLite;
 
 class insert extends database
 {
-    public function insertValue(string $name, string $value, string $nickname = '')
+    public function insertValue(string $name, string $value, string $nickname = ''):self
     {
         $this->sValores[] = [
             'nickname' => $nickname,
@@ -19,7 +21,7 @@ class insert extends database
         return $this;
     }
 
-    public function insert()
+    public function insert():self
     {
         try {
             $sql = 'INSERT INTO ' . $this->sTable[0] . ' (';
@@ -58,14 +60,14 @@ class insert extends database
                 $this->sFechaResult = false;
             }
         } catch (\SQLite3Exception $ex) {
-            $this->errorLog($ex);
+            error_log($ex->__toString());
         } finally {
             $this->sValores = [];
             return $this;
         }
     }
 
-    public function execute()
+    public function execute():void
     {
         $this->sResult->execute();
     }

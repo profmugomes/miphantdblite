@@ -1,8 +1,10 @@
 <?php
-// Copyright (C) 2025-2026 Murilo Gomes Julio
-// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (c) 2024-2026 Murilo Gomes <profmugomes.com.br>. All Rights Reserved. (https://profmugomes.com.br)
 
-// Site: https://www.bluice.com.br
+// Licensed under the PolyForm Perimeter License 1.0.1.
+// See LICENSE.md for details.
+
+declare(strict_types=1);
 
 namespace MiPhantDBLite;
 
@@ -12,11 +14,11 @@ class table extends database
     public bool $ctNull = false;
     public bool $ctPrimaryKey = false;
     public bool $ctAutoIncrement = false;
-    public string $ctDefaultValue = '';
+    public string|bool $ctDefaultValue = '';
 
     private array $ctColumn = [];
 
-    private function clean()
+    private function clean():void
     {
         $this->ctInteger = false;
         $this->ctNull = false;
@@ -25,44 +27,44 @@ class table extends database
         $this->ctDefaultValue = '';
     }
 
-    private function cleanAll()
+    private function cleanAll():void
     {
         $this->clean();
         $this->ctColumn = [];
         $this->sTable = [];
     }
 
-    public function setInt()
+    public function setInt():self
     {
         $this->ctInteger = true;
         return $this;
     }
 
-    public function setNull()
+    public function setNull():self
     {
         $this->ctNull = true;
         return $this;
     }
 
-    public function primaryKey()
+    public function primaryKey():self
     {
         $this->ctPrimaryKey = true;
         return $this;
     }
 
-    public function autoIncrement()
+    public function autoIncrement():self
     {
         $this->ctAutoIncrement = true;
         return $this;
     }
 
-    public function defaultValue(string $value)
+    public function defaultValue(string $value):self
     {
         $this->ctDefaultValue = $value;
         return $this;
     }
 
-    public function insertColumn(string $name)
+    public function insertColumn(string $name):self
     {
         $sql = $name;
         $sql .= ($this->ctInteger) ? ' INTEGER' : ' TEXT';
@@ -80,18 +82,18 @@ class table extends database
         return $this;
     }
 
-    public function create()
+    public function create():void
     {
         try {
             $sql = 'CREATE TABLE IF NOT EXISTS ' . $this->sTable[0] . ' (' . implode(',', $this->ctColumn) . ');';
             $this->sConecta->exec($sql);
             $this->cleanAll();
         } catch (\SQLite3Exception $ex) {
-            $this->errorLog($ex);
+            error_log($ex->__toString());
         }
     }
 
-    public function exec(string $sql)
+    public function exec(string $sql):void
     {
         $this->sConecta->exec($sql);
     }

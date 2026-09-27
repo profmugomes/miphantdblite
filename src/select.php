@@ -1,8 +1,10 @@
 <?php
-// Copyright (C) 2025-2026 Murilo Gomes Julio
-// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (c) 2024-2026 Murilo Gomes <profmugomes.com.br>. All Rights Reserved. (https://profmugomes.com.br)
 
-// Site: https://www.bluice.com.br
+// Licensed under the PolyForm Perimeter License 1.0.1.
+// See LICENSE.md for details.
+
+declare(strict_types=1);
 
 namespace MiPhantDBLite;
 
@@ -10,7 +12,7 @@ class select extends database
 {
     protected array $sRows = [];
 
-    public function select()
+    public function select():void
     {
         try {
             $sql = 'SELECT ';
@@ -45,16 +47,16 @@ class select extends database
                 $this->sFechaResult = true;
             }
         } catch (\SQLite3Exception $ex) {
-            $this->errorLog($ex);
+            error_log($ex->__toString());
         }
     }
 
-    public function fetch()
+    public function fetch():array|false
     {
         return ($this->sPrepare) ? $this->sData->fetchArray() : $this->sResult->fetchArray();
     }
 
-    public function rows(array $values)
+    public function rows(array $values):void
     {
         $this->sRows = $values;
     }

@@ -1,8 +1,10 @@
 <?php
-// Copyright (C) 2025-2026 Murilo Gomes Julio
-// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (c) 2024-2026 Murilo Gomes <profmugomes.com.br>. All Rights Reserved. (https://profmugomes.com.br)
 
-// Site: https://www.bluice.com.br
+// Licensed under the PolyForm Perimeter License 1.0.1.
+// See LICENSE.md for details.
+
+declare(strict_types=1);
 
 namespace MiPhantDBLite;
 
@@ -11,8 +13,6 @@ class database
     protected mixed $sConecta;
     protected mixed $sResult;
     protected mixed $sData;
-
-    protected bool $sSandbox = false;
 
     protected bool $sPrepare = false;
     protected bool $sFechaResult = true;
@@ -42,63 +42,53 @@ class database
     public const CREATEONLY = SQLITE3_OPEN_CREATE;
     public const READONLY = SQLITE3_OPEN_READONLY;
 
-    public function __construct(string|array $data, bool $sandbox = false, int $options = SQLITE3_OPEN_READWRITE | SQLITE3_OPEN_CREATE)
+    public function __construct(string|array $data, int $options = SQLITE3_OPEN_READWRITE | SQLITE3_OPEN_CREATE)
     {
         try {
             $sFilename = is_array($data) ? $data['filename'] : $data;
             $this->sConecta = new \SQLite3($sFilename, $options);
-
-            $this->sSandbox = $sandbox;
         } catch (\SQLite3Exception $ex) {
-            $this->errorLog($ex);
+            error_log($ex->__toString());
             exit;
         }
     }
 
-    protected function errorLog(mixed $ex) {
-        if ($this->sSandbox) {
-            echo $ex->__toString();
-        } else {
-            error_log($ex->__toString());
-        }
-    }
-
-    public function activatePrepared() {
+    public function activatePrepared():self {
         $this->sPrepare = true;
         return $this;
     }
 
-    public function column(string $name) {
+    public function column(string $name):self {
         $this->sColumns[] = $name;
         return $this;
     }
 
-    public function table(string $name) {
+    public function table(string $name):self {
         $this->sTable[] = $name;
         return $this;
     }
 
-    public function or() {
+    public function or():self {
         $this->sAnd = false;
         return $this;
     }
 
-    public function like() {
+    public function like():self {
         $this->sLike = true;
         return $this;
     }
 
-    public function compareColumns() {
+    public function compareColumns():self {
         $this->sWhereColumn = true;
         return $this;
     }
 
-    public function in() {
+    public function in():self {
         $this->sIn = true;
         return $this;
     }
 
-    public function where(string $name, string|int $value, string $nickname = '') {
+    public function where(string $name, string|int $value, string $nickname = ''):self {
         $sAndOr = ($this->sAnd) ? ' AND ' : ' OR ';
         $this->sWhere[] = [
             'nickname' => $nickname,
@@ -117,12 +107,12 @@ class database
         return $this;
     }
 
-    public function desc() {
+    public function desc():self {
         $this->sAsc = false;
         return $this;
     }
 
-    public function order(string $name) {
+    public function order(string $name):self {
         $sAscDesc = ($this->sAsc) ? ' ASC ' : ' DESC ';
 
         $this->sOrders[] = [
@@ -134,7 +124,7 @@ class database
         return $this;
     }
 
-    public function limit(int $page = 0, int $amount = 1) {
+    public function limit(int $page = 0, int $amount = 1):self {
         $this->sLimit = sprintf('%d,%d', $page, $amount);
         return $this;
     }
@@ -209,7 +199,7 @@ class database
         return $sql;
     }
 
-    public function close() {
+    public function close():void {
         if ($this->sFechaResult) {
             if ($this->sPrepare) {
                 $this->sData = null;
