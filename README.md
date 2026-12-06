@@ -1,5 +1,9 @@
 # MiPhantDBLite
 
+![Status](https://img.shields.io/badge/status-arquivado--archived-red.svg)
+
+> **Aviso importante:** Está biblioteca foi **oficialmente arquivado** e não receberá mais atualizações, correções de bugs ou suporte para novas versões.
+
 **MiPhantDBLite** é uma biblioteca **leve, minimalista e fluente escrita em PHP** para trabalhar com **SQLite3**, focada em **simplicidade**, **baixo consumo de recursos** e **controle total do SQL gerado**.
 
 Sem ORM pesado, sem abstrações mágicas, apenas **SQL claro, previsível e encadeável**.
