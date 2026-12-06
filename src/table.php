@@ -92,6 +92,44 @@ class table extends database
             error_log($ex->__toString());
         }
     }
+    
+    public function alterAdd():void {
+        try {
+            $sql = 'ALTER TABLE ' . $this->sTable[0] . ' ADD COLUMN ' . implode('', $this->ctColumn);
+            $this->sConecta->exec($sql);
+            $this->cleanAll();
+        } catch(\SQLite3Exception $ex) {
+            error_log($ex->__toString());
+        }
+    }
+    
+    public function checkColumn() {
+        $txt = false;
+        try {
+            $sNome = explode(' ', $this->ctColumn[0])[0];
+            
+            $sql = 'PRAGMA table_info(' . $this->sTable[0] . ')';
+            if ($query = $this->sConecta->query($sql)) {
+                
+                while ($row = $query->fetchArray(SQLITE3_ASSOC)) {
+                    if ($row['name'] == $sNome) {
+                        $txt = true;
+                        break;
+                    }
+                }
+                $query->finalize();
+            }
+        } catch(\SQLite3Exception $ex) {
+            error_log($ex->__toString());
+        }
+        
+        if (!$txt) {
+            $this->alterAdd();
+            return;
+        }
+        
+        $this->cleanAll();
+    }
 
     public function exec(string $sql):void
     {
