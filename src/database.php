@@ -38,17 +38,17 @@ class database
 
     protected string $sLimit = '';
 
-    public const READWRITE = SQLITE3_OPEN_READWRITE;
-    public const CREATEONLY = SQLITE3_OPEN_CREATE;
-    public const READONLY = SQLITE3_OPEN_READONLY;
+    public const READWRITE = \SQLITE3_OPEN_READWRITE;
+    public const CREATEONLY = \SQLITE3_OPEN_CREATE;
+    public const READONLY = \SQLITE3_OPEN_READONLY;
 
-    public function __construct(string|array $data, int $options = SQLITE3_OPEN_READWRITE | SQLITE3_OPEN_CREATE)
+    public function __construct(string|array $data, int $options = \SQLITE3_OPEN_READWRITE | \SQLITE3_OPEN_CREATE)
     {
         try {
             $sFilename = is_array($data) ? $data['filename'] : $data;
             $this->sConecta = new \SQLite3($sFilename, $options);
         } catch (\SQLite3Exception $ex) {
-            error_log($ex->__toString());
+            $this->log($ex);
             exit;
         }
     }
@@ -107,17 +107,25 @@ class database
         return $this;
     }
 
+    #[\Deprecated(
+        message: 'Utilize diretamente o order para definir a ordem',
+        since: '5.1.0'
+    )]
     public function desc():self {
         $this->sAsc = false;
         return $this;
     }
 
-    public function order(string $name):self {
-        $sAscDesc = ($this->sAsc) ? ' ASC ' : ' DESC ';
+    public function order(string $name, bool $order = true):self {
+        if (!$this->sAsc) {
+            $order = false;
+        }
+        
+        $sOrder = ($order) ? ' ASC ' : ' DESC ';
 
         $this->sOrders[] = [
             'nome' => $name,
-            'ordem' => $sAscDesc
+            'ordem' => $sOrder
         ];
 
         $this->sAsc = true;
@@ -197,6 +205,10 @@ class database
     protected function getLimit(): string {
         $sql = (empty($this->sLimit)) ? '' : " LIMIT {$this->sLimit} ";
         return $sql;
+    }
+    
+    protected function log(mixed $ex) {
+        error_log($ex->__toString);
     }
 
     public function close():void {
