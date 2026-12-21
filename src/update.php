@@ -10,7 +10,11 @@ namespace MiPhantDBLite;
 
 class update extends database
 {
-    public function updateValue(string $name, string $value, string $nickname = '')
+    #[\Deprecated(
+    message: 'Utilize o método change',
+    since: '5.1.0'
+    )]
+    public function updateValue(string $name, string $value, string $nickname = ''):self
     {
         $this->sValores[] = [
             'nickname' => $nickname,
@@ -20,8 +24,13 @@ class update extends database
 
         return $this;
     }
+    
+    public function change(string $name, string $value, string $nickname = ''): self {
+        $this->updateValue($name, $value, $nickname);
+        return $this;
+    }
 
-    public function update()
+    public function update():self
     {
         try {
             $sql = 'UPDATE ' . $this->sTable[0] . ' SET ';
@@ -61,11 +70,11 @@ class update extends database
                 $this->sFechaResult = false;
             }
         } catch (\SQLite3Exception $ex) {
-            error_log($ex->__toString());
-        } finally {
-            $this->sValores = [];
-            $this->sWhere = [];
-            return $this;
+            $this->log($ex);
         }
+        
+        $this->sValores = [];
+        $this->sWhere = [];
+        return $this;
     }
 }
