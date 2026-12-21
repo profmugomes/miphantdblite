@@ -1,8 +1,8 @@
 {
     "name": "profmugomes/miphantdblite",
-    "version": "5.0.0",
-    "description": "Crie tabelas e consulte, adicione, altere e exclua registros do SQLite3.",
     "type": "library",
+    "version": "5.1.0",
+    "description": "Crie tabelas e consulte, adicione, altere e exclua registros do SQLite3.",
     "authors": [
         {
             "name": "Murilo Gomes",
