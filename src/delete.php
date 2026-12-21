@@ -31,10 +31,10 @@ class delete extends database
                 $this->sFechaResult = false;
             }
         } catch (\SQLite3Exception $ex) {
-            error_log($ex->__toString());
-        } finally {
-            $this->sWhere = [];
-            return $this;
+            $this->log($ex);
         }
+        
+        $this->sWhere = [];
+        return $this;
     }
 }
