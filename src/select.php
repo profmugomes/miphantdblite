@@ -47,7 +47,7 @@ class select extends database
                 $this->sFechaResult = true;
             }
         } catch (\SQLite3Exception $ex) {
-            error_log($ex->__toString());
+            $this->log($ex);
         }
     }
 
