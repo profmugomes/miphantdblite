@@ -1,14 +1,6 @@
-# dados
-dados/
-
-# vendor
+# folders
+exemplo/
 vendor/
 
-# Composer
+# files
 composer.lock
-
-# ErrorLog
-error.log
-
-# Index
-index.php
