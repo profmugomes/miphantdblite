@@ -10,6 +10,10 @@ namespace MiPhantDBLite;
 
 class insert extends database
 {
+    #[\Deprecated(
+    message: 'Utilize o método add',
+    since: '5.1.0'
+    )]
     public function insertValue(string $name, string $value, string $nickname = ''):self
     {
         $this->sValores[] = [
@@ -18,6 +22,13 @@ class insert extends database
             'valor' => $value
         ];
 
+        return $this;
+    }
+    
+    public function add(string $name, string $value, string $nickname = ''):self
+    {
+        $this->insertValue($name, $value, $nickname);
+        
         return $this;
     }
 
@@ -60,11 +71,11 @@ class insert extends database
                 $this->sFechaResult = false;
             }
         } catch (\SQLite3Exception $ex) {
-            error_log($ex->__toString());
-        } finally {
-            $this->sValores = [];
-            return $this;
+            $this->log($ex);
         }
+        
+        $this->sValores = [];
+        return $this;
     }
 
     public function execute():void
